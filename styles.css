@@ -1,0 +1,337 @@
+/* CSS Custom Properties - Design System */
+:root {
+  /* Colors */
+  --color-primary: #26C2AE;
+  --color-primary-hover: #9FE8DF;
+  
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+  
+  --color-green-900: #00474B;
+  --color-green-800: #085C61;
+  --color-green-750: #0D686D;
+  --color-green-200: #9FE8DF;
+  
+  --color-grey-600: #3D6666;
+  --color-grey-550: #547878;
+  --color-grey-500: #5E7A7D;
+  --color-grey-400: #7F9D9F;
+  --color-grey-300: #9EBBBD;
+  --color-grey-200: #C5E4E7;
+  --color-grey-50: #F3F9FA;
+  
+  --color-error: #E17052;
+  
+  /* Typography */
+  --font-family: 'Space Mono', monospace;
+  --font-weight: 700;
+  
+  --text-preset-1: 48px;
+  --text-preset-2: 32px;
+  --text-preset-3: 24px;
+  --text-preset-4: 20px;
+  --text-preset-5: 16px;
+  --text-preset-6: 13px;
+  
+  /* Spacing */
+  --spacing-0: 0px;
+  --spacing-100: 8px;
+  --spacing-200: 16px;
+  --spacing-300: 24px;
+  --spacing-400: 32px;
+  --spacing-600: 48px;
+  --spacing-1000: 80px;
+  --spacing-1200: 96px;
+  --spacing-1500: 120px;
+  --spacing-1600: 128px;
+  
+  /* Border Radius */
+  --radius-sm: 5px;
+  --radius-md: 15px;
+  --radius-lg: 25px;
+}
+
+/* CSS Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  font-weight: var(--font-weight);
+  background-color: var(--color-grey-200);
+  color: var(--color-grey-600);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-400);
+}
+
+/* Logo */
+.logo {
+  font-size: var(--text-preset-3);
+  letter-spacing: 8px;
+  color: var(--color-grey-600);
+  text-align: center;
+  margin-bottom: var(--spacing-1000);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Main Calculator Container */
+.calculator {
+  background-color: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-400);
+  box-shadow: 0 32px 43px rgba(79, 166, 175, 0.2);
+  max-width: 920px;
+  width: 100%;
+}
+
+.calculator__form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-600);
+  min-height: 480px;
+}
+
+/* Input Section */
+.input-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-400);
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-100);
+}
+
+.input-label {
+  font-size: var(--text-preset-5);
+  color: var(--color-grey-500);
+  margin-bottom: var(--spacing-100);
+}
+
+/* Input Fields */
+.input-wrapper {
+  position: relative;
+}
+
+.input-field {
+  width: 100%;
+  padding: var(--spacing-100) var(--spacing-200);
+  padding-right: var(--spacing-600);
+  font-family: var(--font-family);
+  font-weight: var(--font-weight);
+  font-size: var(--text-preset-3);
+  color: var(--color-grey-600);
+  background-color: var(--color-grey-50);
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  text-align: right;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.input-field:focus {
+  border-color: var(--color-primary);
+}
+
+.input-field::placeholder {
+  color: var(--color-grey-400);
+}
+
+.input-icon {
+  position: absolute;
+  left: var(--spacing-200);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-grey-300);
+  font-size: var(--text-preset-5);
+  pointer-events: none;
+}
+
+/* Tip Selection */
+.tip-selection {
+  border: none;
+}
+
+.tip-selection legend {
+  font-size: var(--text-preset-5);
+  color: var(--color-grey-500);
+  margin-bottom: var(--spacing-200);
+}
+
+.tip-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-200);
+}
+
+.tip-radio {
+  display: none;
+}
+
+.tip-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-100) 0;
+  font-family: var(--font-family);
+  font-weight: var(--font-weight);
+  font-size: var(--text-preset-3);
+  color: var(--color-white);
+  background-color: var(--color-green-900);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 48px;
+}
+
+.tip-button:hover {
+  background-color: var(--color-primary-hover);
+  color: var(--color-green-900);
+}
+
+.tip-radio:checked + .tip-button {
+  background-color: var(--color-primary);
+  color: var(--color-green-900);
+}
+
+.input-field--custom {
+  font-size: var(--text-preset-3);
+  text-align: center;
+  padding: var(--spacing-100) var(--spacing-200);
+  background-color: var(--color-grey-50);
+  border: 2px solid transparent;
+}
+
+.input-field--custom:focus {
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+.input-field--custom::placeholder {
+  color: var(--color-grey-400);
+}
+
+/* Results Section */
+.results-section {
+  background-color: var(--color-green-900);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-600) var(--spacing-400);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-600);
+  margin-bottom: var(--spacing-600);
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.result-label {
+  display: flex;
+  flex-direction: column;
+}
+
+.result-title {
+  font-size: var(--text-preset-5);
+  color: var(--color-white);
+}
+
+.result-subtitle {
+  font-size: var(--text-preset-6);
+  color: var(--color-grey-400);
+}
+
+.result-value {
+  font-size: var(--text-preset-1);
+  color: var(--color-primary);
+  letter-spacing: -1px;
+}
+
+/* Reset Button */
+.reset-button {
+  width: 100%;
+  padding: var(--spacing-200) 0;
+  font-family: var(--font-family);
+  font-weight: var(--font-weight);
+  font-size: var(--text-preset-4);
+  color: var(--color-green-900);
+  background-color: var(--color-primary);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.2s ease;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.reset-button:not(:disabled):hover {
+  background-color: var(--color-primary-hover);
+}
+
+.reset-button.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Error States */
+.error-message {
+  font-size: var(--text-preset-6);
+  color: var(--color-error);
+  margin-top: var(--spacing-100);
+  min-height: 19px;
+}
+
+.input-field.error {
+  border-color: var(--color-error);
+}
+
+/* Attribution */
+.attribution {
+  margin-top: var(--spacing-400);
+  font-size: var(--text-preset-6);
+  text-align: center;
+  color: var(--color-grey-400);
+}
+
+.attribution a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.attribution a:hover {
+  text-decoration: underline;
+}
+
+/* Remove spinner from number inputs */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
