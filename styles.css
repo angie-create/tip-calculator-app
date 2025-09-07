@@ -335,3 +335,208 @@ input[type="number"]::-webkit-inner-spin-button {
 input[type="number"] {
   -moz-appearance: textfield;
 }
+
+/* ============================================
+   RESPONSIVE DESIGN - TABLET & MOBILE
+   ============================================ */
+
+/* Tablet Design - Vertical Layout */
+@media (max-width: 768px) {
+  body {
+    padding: var(--spacing-400) var(--spacing-200);
+    justify-content: flex-start;
+    min-height: auto;
+  }
+
+  .logo {
+    margin-bottom: var(--spacing-600);
+    margin-top: var(--spacing-600);
+  }
+
+  .calculator {
+    max-width: 688px;
+    padding: var(--spacing-400);
+  }
+
+  .calculator__form {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-400);
+    min-height: auto;
+  }
+
+  .input-section {
+    gap: var(--spacing-400);
+  }
+
+  .tip-buttons {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-200);
+  }
+
+  .results-section {
+    padding: var(--spacing-400);
+    gap: var(--spacing-400);
+  }
+
+  .results {
+    gap: var(--spacing-400);
+    margin-bottom: var(--spacing-400);
+  }
+
+  .result-value {
+    font-size: var(--text-preset-2);
+  }
+}
+
+/* Mobile Design - Compact Layout */
+@media (max-width: 480px) {
+  body {
+    padding: 0;
+    background-color: var(--color-grey-200);
+  }
+
+  .logo {
+    margin-bottom: var(--spacing-400);
+    margin-top: var(--spacing-600);
+    font-size: var(--text-preset-4);
+    letter-spacing: 4px;
+  }
+
+  .calculator {
+    margin: 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    padding: var(--spacing-400) var(--spacing-300);
+    min-height: calc(100vh - 120px);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .calculator__form {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-400);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .input-section {
+    gap: var(--spacing-300);
+  }
+
+  .input-group {
+    gap: var(--spacing-100);
+  }
+
+  .input-label {
+    font-size: var(--text-preset-6);
+  }
+
+  .input-field {
+    font-size: var(--text-preset-4);
+    padding: var(--spacing-200);
+    padding-right: var(--spacing-600);
+  }
+
+  .tip-buttons {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-200);
+  }
+
+  .tip-button {
+    font-size: var(--text-preset-4);
+    min-height: 48px;
+    padding: var(--spacing-200) 0;
+  }
+
+  .input-field--custom {
+    font-size: var(--text-preset-4);
+    padding: var(--spacing-200);
+  }
+
+  .results-section {
+    padding: var(--spacing-300) var(--spacing-300) var(--spacing-400);
+    margin-top: auto;
+    flex-shrink: 0;
+  }
+
+  .results {
+    gap: var(--spacing-300);
+    margin-bottom: var(--spacing-400);
+  }
+
+  .result-title {
+    font-size: var(--text-preset-6);
+  }
+
+  .result-subtitle {
+    font-size: 13px;
+  }
+
+  .result-value {
+    font-size: var(--text-preset-2);
+  }
+
+  .reset-button {
+    font-size: var(--text-preset-5);
+    padding: var(--spacing-200) 0;
+    border-radius: var(--radius-sm);
+  }
+
+  .attribution {
+    margin: var(--spacing-200) var(--spacing-300);
+    font-size: 11px;
+  }
+}
+
+/* Small Mobile Adjustments */
+@media (max-width: 375px) {
+  .calculator {
+    padding: var(--spacing-300) var(--spacing-200);
+  }
+
+  .tip-buttons {
+    gap: var(--spacing-100);
+  }
+
+  .results-section {
+    padding: var(--spacing-300) var(--spacing-200) var(--spacing-400);
+  }
+}
+
+/* Large screens optimization */
+@media (min-width: 1200px) {
+  .calculator {
+    max-width: 920px;
+  }
+
+  .calculator__form {
+    gap: var(--spacing-1000);
+  }
+
+  .results-section {
+    padding: var(--spacing-600);
+  }
+
+  .result-value {
+    font-size: 48px;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .tip-button,
+  .reset-button,
+  .input-field {
+    min-height: 44px;
+  }
+
+  .tip-button:hover {
+    background-color: var(--color-green-900);
+    color: var(--color-white);
+  }
+
+  .tip-radio:checked + .tip-button:hover {
+    background-color: var(--color-primary);
+    color: var(--color-green-900);
+  }
+}
